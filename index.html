@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>숙소체크 링크 모음</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #526071;
+    --line: #e2e8f0;
+    --navy: #0d1b2a;
+    --mint: #0e9f93;
+    --mint-soft: #e6f7f5;
+    --gold: #a66a00;
+    --gold-soft: #fff7e6;
+    --gold-line: #f2d59a;
+    --btn-bg: #0d1b2a;
+    --btn-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220;
+      --surface: #131d2e;
+      --ink: #f1f5f9;
+      --muted: #a3b3c6;
+      --line: #233247;
+      --navy: #e2e8f0;
+      --mint: #4ad7ca;
+      --mint-soft: #103235;
+      --gold: #f6c96d;
+      --gold-soft: #272013;
+      --gold-line: #5a4620;
+      --btn-bg: #2ec4b6;
+      --btn-ink: #07191a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    text-align: center;
+    padding: 12px 0 18px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #2ec4b6;
+    color: #07191a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .tagline {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .disclosure {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-line);
+    color: var(--gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0 0 16px;
+  }
+  .search-wrap {
+    margin: 0 0 16px;
+  }
+  .search {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search:focus {
+    border-color: var(--mint);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    background: var(--line);
+  }
+  .body {
+    padding: 15px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .num {
+    display: inline-block;
+    background: var(--mint-soft);
+    color: var(--mint);
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .note {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .check {
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin: 2px 0 4px;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 2px;
+    transition: opacity 0.15s ease;
+  }
+  .cta:active { opacity: 0.85; }
+  .cta-sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .empty {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 14px;
+    display: none;
+  }
+  footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  footer a {
+    color: var(--mint);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  @media (min-width: 620px) {
+    .list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><span class="brand-mark">✓</span> 숙소체크</div>
+      <p class="tagline">예약 전, 가격·장점·단점까지 딱 체크합니다.</p>
+    </header>
+
+    <div class="disclosure" role="note">
+      이 페이지의 숙소 예약 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+    </div>
+
+    <div class="search-wrap">
+      <input id="q" class="search" type="search" placeholder="번호나 지역·숙소 이름으로 찾기 (예: 1, 양양)" aria-label="숙소 검색">
+    </div>
+
+    <section id="list" class="list">
+      <article class="item" data-search="2 속초 등대해수욕장 아이파크스위트 강원 바다 오션뷰 인피니티풀">
+        <img class="thumb" src="thumb-02.jpg" alt="속초 아이파크스위트호텔 앤 리조트 루프탑 인피니티 풀과 바다 전망">
+        <div class="body">
+          <div class="meta-row">
+            <span class="num">#2 · 강원 속초</span>
+            <span>2026-12-30 조회</span>
+          </div>
+          <h2 class="name">속초 아이파크스위트호텔 앤 리조트</h2>
+          <div class="price">오늘 1박 57,230원~ (와우 3% · 일반가 59,000원)</div>
+          <p class="note">등대해수욕장 바로 앞 · 훌륭함 (리뷰 377개) · 시티뷰 스탠다드 기준</p>
+          <div class="check"><strong>솔직 체크</strong> 환불불가 특가 · 인피니티 풀 유료(11~3월 동계 미운영) · 주차/엘리베이터/방음 후기 참고</div>
+          <a class="cta" href="https://link.coupang.com/a/jTTmZ9hIpE" target="_blank" rel="noopener noreferrer">쿠팡에서 실시간 가격 보기</a>
+        </div>
+      </article>
+
+      <article class="item" data-search="1 양양 낙산 쏘타스위트 그랑베이 강원 바다 인피니티풀">
+        <img class="thumb" src="thumb-01.jpg" alt="쏘타스위트 양양 그랑베이 루프탑 인피니티 풀과 바다 전망">
+        <div class="body">
+          <div class="meta-row">
+            <span class="num">#1 · 강원 양양</span>
+            <span>2026-12-30 조회</span>
+          </div>
+          <h2 class="name">쏘타스위트 양양 그랑베이</h2>
+          <div class="price">평일 와우특가 51,750원~ (금 67,950 · 토 84,600)</div>
+          <p class="note">낙산해수욕장 도보 1분 · 4성급 · 4.5 훌륭함 (리뷰 414개)</p>
+          <div class="check"><strong>솔직 체크</strong> 겨울 인피니티 풀 미운영(5~9월) · 주차 협소 · 일회용 칫솔·치약 없음 · 6일 전 무료취소</div>
+          <a class="cta" href="https://link.coupang.com/a/jTRs7wGgCG" target="_blank" rel="noopener noreferrer">쿠팡에서 실시간 가격 보기</a>
+          <a class="cta-sub" href="https://youtube.com/shorts/EdQUOqoKusE" target="_blank" rel="noopener noreferrer">쇼츠 영상 다시 보기</a>
+        </div>
+      </article>
+    </section>
+
+    <p id="empty" class="empty">조건에 맞는 숙소가 없어요.</p>
+
+    <footer>
+      표시 가격은 조회일 기준이며 날짜·옵션·회원 조건에 따라 달라집니다.<br>
+      유튜브 채널: <a href="https://www.youtube.com/@sukso-check" target="_blank" rel="noopener noreferrer">@sukso-check</a>
+    </footer>
+  </main>
+
+  <script>
+    const q = document.getElementById('q');
+    const items = Array.from(document.querySelectorAll('.item'));
+    const empty = document.getElementById('empty');
+    q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase();
+      let shown = 0;
+      for (const el of items) {
+        const match = !v || (el.dataset.search || '').toLowerCase().includes(v) || el.textContent.toLowerCase().includes(v);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      }
+      empty.style.display = shown === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
